@@ -69,6 +69,14 @@ Real-time foot IK for FFXIV characters. Keeps feet planted naturally on terrain 
 
 ---
 
+### LeashPlugin &nbsp; `v0.1.0.0`
+
+leash(ed by) anyone, anywhere
+leash(ed by) anyone, anywhere
+Needs Penumbra and a posable chain mod.
+
+---
+
 ### MixArmoireIntoDresser &nbsp; `v0.1.0.0`
 
 Armoire items in the glamour dresser.
