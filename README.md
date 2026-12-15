@@ -49,7 +49,7 @@ Real-time foot IK for FFXIV characters. Keeps feet planted naturally on terrain 
 
 ---
 
-### <img src="https://raw.githubusercontent.com/twelvehouse/LeashPlugin/main/images/icon.png" width="32" alt=""> &nbsp; LeashPlugin &nbsp; `v0.1.0.1`
+### LeashPlugin &nbsp; `v0.1.0.0`
 
 leash(ed by) anyone, anywhere
 leash(ed by) anyone, anywhere
