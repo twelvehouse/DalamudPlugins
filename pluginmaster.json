@@ -23,7 +23,7 @@
         "DownloadLinkInstall": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/ChatAnywhere/latest.zip",
         "DownloadLinkUpdate": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/ChatAnywhere/latest.zip",
         "DownloadCount": 0,
-        "LastUpdate": "1797327698"
+        "LastUpdate": "1797327713"
     },
     {
         "Author": "twelvehouse",
@@ -46,7 +46,7 @@
         "DownloadLinkInstall": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/ChatInputSoftWrap/latest.zip",
         "DownloadLinkUpdate": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/ChatInputSoftWrap/latest.zip",
         "DownloadCount": 0,
-        "LastUpdate": "1797327698"
+        "LastUpdate": "1797327713"
     },
     {
         "Author": "twelvehouse",
@@ -60,14 +60,14 @@
             "emote"
         ],
         "InternalName": "FootIK",
-        "AssemblyVersion": "1.1.0.0",
+        "AssemblyVersion": "1.0.0.0",
         "ApplicableVersion": "any",
         "DalamudApiLevel": 14,
         "Notice": "This plugin is no longer maintained and has been archived. Distribution has ended.",
         "DownloadLinkInstall": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/FootIK/latest.zip",
         "DownloadLinkUpdate": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/FootIK/latest.zip",
         "DownloadCount": 0,
-        "LastUpdate": "1797327698"
+        "LastUpdate": "1797327713"
     },
     {
         "Author": "twelvehouse",
@@ -89,7 +89,7 @@
         "DownloadLinkInstall": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/LeashPlugin/latest.zip",
         "DownloadLinkUpdate": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/LeashPlugin/latest.zip",
         "DownloadCount": 0,
-        "LastUpdate": "1797327698"
+        "LastUpdate": "1797327713"
     },
     {
         "Author": "twelvehouse",
@@ -109,7 +109,7 @@
         "DownloadLinkInstall": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/MixArmoireIntoDresser/latest.zip",
         "DownloadLinkUpdate": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/MixArmoireIntoDresser/latest.zip",
         "DownloadCount": 0,
-        "LastUpdate": "1797327698"
+        "LastUpdate": "1797327713"
     },
     {
         "Author": "twelvehouse",
@@ -129,6 +129,6 @@
         "DownloadLinkInstall": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/NearCameraVisible/latest.zip",
         "DownloadLinkUpdate": "https://github.com/twelvehouse/DalamudPlugins/raw/main/plugins/NearCameraVisible/latest.zip",
         "DownloadCount": 0,
-        "LastUpdate": "1797327698"
+        "LastUpdate": "1797327713"
     }
 ]
