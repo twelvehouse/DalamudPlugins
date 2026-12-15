@@ -40,7 +40,7 @@ Soft-wraps the chat input box, growing it to fit.
 
 ---
 
-### FootIK &nbsp; ~~`v1.0.0.0`~~
+### FootIK &nbsp; ~~`v1.1.0.0`~~
 
 > **This plugin is no longer maintained and has been archived. Distribution has ended.**
 
