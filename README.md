@@ -55,6 +55,10 @@ leash(ed by) anyone, anywhere
 leash(ed by) anyone, anywhere
 Needs Penumbra and a posable chain mod.
 
+<p>
+  <img src="https://raw.githubusercontent.com/twelvehouse/LeashPlugin/main/images/preview.gif" width="380" alt="LeashPlugin preview">
+</p>
+
 ---
 
 ### MixArmoireIntoDresser &nbsp; `v0.1.0.0`
