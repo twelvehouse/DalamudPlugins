@@ -1,0 +1,110 @@
+# Reusable release workflow for plugins listed in this repository.
+# Builds the plugin, attaches <plugin-name>.zip to a GitHub release for the pushed tag,
+# and writes plugins/<plugin-name>/manifest.json here so pluginmaster.json links to that release asset.
+#
+# Caller (.github/workflows/release.yml in the plugin repository):
+#
+#   name: Release
+#   on:
+#     push:
+#       tags: ['v*']
+#     workflow_dispatch:
+#   jobs:
+#     release:
+#       uses: twelvehouse/DalamudPlugins/.github/workflows/plugin-release.yml@main
+#       permissions:
+#         contents: write
+#       with:
+#         plugin-name: MyPlugin
+#       secrets: inherit
+
+name: Plugin release
+
+on:
+  workflow_call:
+    inputs:
+      plugin-name:
+        description: InternalName of the plugin; the zip and its manifest are named after it.
+        required: true
+        type: string
+      project:
+        description: Project or solution to build. Empty builds the repository root.
+        required: false
+        type: string
+        default: ''
+      dotnet-version:
+        required: false
+        type: string
+        default: '10.0.x'
+    secrets:
+      PLUGINS_REPO_TOKEN:
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NAME: ${{ inputs.plugin-name }}
+      PROJECT: ${{ inputs.project }}
+      IS_TAG: ${{ github.ref_type == 'tag' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ inputs.dotnet-version }}
+
+      - name: Download Dalamud
+        run: |
+          wget -q https://goatcorp.github.io/dalamud-distrib/latest.zip -O dalamud.zip
+          unzip -q dalamud.zip -d ~/dalamud
+
+      - name: Build
+        run: |
+          args=(-c Release "-p:DalamudLibPath=$HOME/dalamud")
+          if [ "$IS_TAG" = true ]; then args+=("-p:Version=${GITHUB_REF_NAME#v}"); fi
+          dotnet build $PROJECT "${args[@]}"
+
+      # The Dalamud SDK packages bin/Release/<name>/latest.zip with the manifest at its root.
+      - name: Stage archive
+        run: |
+          mapfile -t packages < <(find "$(dirname "${PROJECT:-./.}")" -path '*/bin/Release/*' -name latest.zip)
+          if [ "${#packages[@]}" -ne 1 ]; then echo "Expected one latest.zip, found ${#packages[@]}: ${packages[*]}"; exit 1; fi
+          cp "${packages[0]}" "$NAME.zip"
+          unzip -p "$NAME.zip" "$NAME.json" | jq -e .AssemblyVersion
+
+      - name: Create GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$NAME.zip" --verify-tag --generate-notes
+
+      - name: Update DalamudPlugins
+        if: github.ref_type == 'tag'
+        env:
+          TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN }}
+          URL: https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/${{ inputs.plugin-name }}.zip
+        run: |
+          git clone --depth 1 "https://x-access-token:$TOKEN@github.com/twelvehouse/DalamudPlugins.git" dalamud-plugins
+          mkdir -p "dalamud-plugins/plugins/$NAME"
+          unzip -p "$NAME.zip" "$NAME.json" |
+            jq --arg url "$URL" '. + {DownloadLinkInstall: $url, LastUpdate: (now | floor)}' > "dalamud-plugins/plugins/$NAME/manifest.json"
+          cd dalamud-plugins
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "plugins/$NAME/manifest.json"
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update $NAME $GITHUB_REF_NAME"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          exit 1

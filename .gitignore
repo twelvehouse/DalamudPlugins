@@ -3,6 +3,9 @@
 .serena/
 CLAUDE.md
 
+# Python
+__pycache__/
+
 # OS
 .DS_Store
 Thumbs.db

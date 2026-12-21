@@ -1,0 +1,24 @@
+{
+  "Author": "twelvehouse",
+  "Name": "ChatAnywhere",
+  "InternalName": "ChatAnywhere",
+  "AssemblyVersion": "1.0.0.0",
+  "Description": "Host your chat on a web server so you can talk from anywhere.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/twelvehouse/ChatAnywhere",
+  "Tags": [
+    "chat",
+    "web",
+    "browser",
+    "relay"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "Punchline": "Chat in FFXIV from your browser anywhere.",
+  "AcceptsFeedback": true,
+  "DownloadLinkInstall": "https://github.com/twelvehouse/ChatAnywhere/releases/download/v1.0.0.0/ChatAnywhere.zip",
+  "LastUpdate": 1778384243
+}

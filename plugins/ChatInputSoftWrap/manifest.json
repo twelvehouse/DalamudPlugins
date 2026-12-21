@@ -1,0 +1,24 @@
+{
+  "Author": "twelvehouse",
+  "Name": "ChatInputSoftWrap",
+  "InternalName": "ChatInputSoftWrap",
+  "AssemblyVersion": "1.2.0.0",
+  "Description": "Soft-wraps the chat input box, growing it to fit.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/twelvehouse/ChatInputSoftWrap",
+  "Tags": [
+    "chat",
+    "input",
+    "ui",
+    "wrap"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": true,
+  "LoadPriority": 0,
+  "Punchline": "Soft-wraps the chat input box.",
+  "AcceptsFeedback": true,
+  "DownloadLinkInstall": "https://github.com/twelvehouse/ChatInputSoftWrap/releases/download/v1.2.0/ChatInputSoftWrap.zip",
+  "LastUpdate": 1789352483
+}

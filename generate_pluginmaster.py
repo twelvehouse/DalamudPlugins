@@ -1,11 +1,7 @@
 import json
 import os
-from os.path import getmtime
-from zipfile import ZipFile
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "twelvehouse/DalamudPlugins")
-BRANCH = os.environ.get("GITHUB_REF", "refs/heads/main").split("refs/heads/")[-1] or "main"
-DOWNLOAD_URL = "https://github.com/{repo}/raw/{branch}/plugins/{name}/latest.zip"
 
 MANIFEST_KEYS = [
     "Author",
@@ -21,6 +17,8 @@ MANIFEST_KEYS = [
     "IconUrl",
     "ImageUrls",
     "Notice",
+    "DownloadLinkInstall",
+    "LastUpdate",
 ]
 
 
@@ -33,41 +31,38 @@ def main():
     plugins = collect_plugins()
     master = build_master(plugins)
     write_master(master)
-    readme_extras = [{k: manifest[k] for k in README_ONLY_KEYS if k in manifest} for _, _, manifest in plugins]
+    readme_extras = [{k: manifest[k] for k in README_ONLY_KEYS if k in manifest} for manifest in plugins]
     write_readme(master, readme_extras)
 
 
 def collect_plugins():
-    """Collect (name, zip_path, manifest) tuples for all plugins with a latest.zip."""
+    """Collect manifests of all plugins with a manifest.json, written by each plugin's release workflow.
+
+    manifest.json is the plugin's own manifest plus DownloadLinkInstall (its GitHub release asset) and LastUpdate.
+    metadata.json holds hand-written overrides.
+    """
     result = []
     plugins_root = os.path.join(".", "plugins")
-    if not os.path.isdir(plugins_root):
-        return result
-
     for name in sorted(os.listdir(plugins_root)):
-        zip_path = os.path.join(plugins_root, name, "latest.zip")
-        if not os.path.exists(zip_path):
+        manifest_path = os.path.join(plugins_root, name, "manifest.json")
+        if not os.path.exists(manifest_path):
             continue
-        with ZipFile(zip_path) as z:
-            manifest = json.loads(z.read(f"{name}.json").decode("utf-8"))
+        with open(manifest_path, encoding="utf-8-sig") as f:
+            manifest = json.load(f)
         metadata_path = os.path.join(plugins_root, name, "metadata.json")
         if os.path.exists(metadata_path):
             with open(metadata_path, encoding="utf-8") as f:
                 manifest.update(json.load(f))
-        result.append((name, zip_path, manifest))
-
+        result.append(manifest)
     return result
 
 
 def build_master(plugins):
     master = []
-    for name, zip_path, manifest in plugins:
+    for manifest in plugins:
         entry = {k: manifest[k] for k in MANIFEST_KEYS if k in manifest}
-        url = DOWNLOAD_URL.format(repo=REPO, branch=BRANCH, name=name)
-        entry["DownloadLinkInstall"] = url
-        entry["DownloadLinkUpdate"] = url
+        entry["DownloadLinkUpdate"] = entry["DownloadLinkInstall"]
         entry["DownloadCount"] = 0
-        entry["LastUpdate"] = str(int(getmtime(zip_path)))
         master.append(entry)
     return master
 

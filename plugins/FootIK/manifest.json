@@ -1,0 +1,23 @@
+{
+  "Author": "twelvehouse",
+  "Name": "FootIK",
+  "InternalName": "FootIK",
+  "AssemblyVersion": "1.1.0.0",
+  "Description": "Real-time foot IK for FFXIV characters. Keeps feet planted naturally on terrain (stairs, slopes, uneven ground) during normal gameplay.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "animation",
+    "ik",
+    "foot",
+    "emote"
+  ],
+  "DalamudApiLevel": 14,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "Punchline": "Foot IK for FFXIV — feet stay on the ground.",
+  "AcceptsFeedback": true,
+  "DownloadLinkInstall": "https://github.com/twelvehouse/FootIK/releases/download/v1.1.0/FootIK.zip",
+  "LastUpdate": 1774318123
+}

@@ -1,0 +1,24 @@
+{
+  "Author": "twelvehouse",
+  "Name": "MixArmoireIntoDresser",
+  "InternalName": "MixArmoireIntoDresser",
+  "AssemblyVersion": "0.1.0.0",
+  "Description": "Lists your armoire items in the glamour dresser while editing glamour plates, so you can build plates without switching to the armoire.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/twelvehouse/MixArmoireIntoDresser",
+  "Tags": [
+    "glamour",
+    "armoire",
+    "dresser",
+    "ui"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": true,
+  "LoadPriority": 0,
+  "Punchline": "Armoire items in the glamour dresser.",
+  "AcceptsFeedback": true,
+  "DownloadLinkInstall": "https://github.com/twelvehouse/MixArmoireIntoDresser/releases/download/v0.1.0/MixArmoireIntoDresser.zip",
+  "LastUpdate": 1790380936
+}

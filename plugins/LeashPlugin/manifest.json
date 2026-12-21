@@ -1,0 +1,26 @@
+{
+  "Author": "twelvehouse",
+  "Name": "LeashPlugin",
+  "InternalName": "LeashPlugin",
+  "AssemblyVersion": "0.1.0.1",
+  "Description": "leash(ed by) anyone, anywhere\nNeeds Penumbra and a posable chain mod.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/twelvehouse/LeashPlugin",
+  "Tags": [
+    "leash",
+    "chain",
+    "rp",
+    "gpose",
+    "physics"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "IconUrl": "https://raw.githubusercontent.com/twelvehouse/LeashPlugin/main/images/icon.png",
+  "Punchline": "leash(ed by) anyone, anywhere",
+  "AcceptsFeedback": true,
+  "DownloadLinkInstall": "https://github.com/twelvehouse/LeashPlugin/releases/download/v0.1.0.1/LeashPlugin.zip",
+  "LastUpdate": 1797318533
+}

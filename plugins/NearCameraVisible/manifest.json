@@ -1,0 +1,24 @@
+{
+  "Author": "twelvehouse",
+  "Name": "Near Camera Visible",
+  "InternalName": "NearCameraVisible",
+  "AssemblyVersion": "0.1.0.0",
+  "Description": "While mounted, the game hides your character and mount when the camera gets too close. This plugin turns that off so they stay visible up close, which is handy for close-up screenshots. First-person view is left as is.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/twelvehouse/dalamud-near-camera-visible",
+  "Tags": [
+    "camera",
+    "mount",
+    "screenshot",
+    "gpose"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": true,
+  "LoadPriority": 0,
+  "Punchline": "Stop your character and mount from vanishing when the camera is close while mounted.",
+  "AcceptsFeedback": true,
+  "DownloadLinkInstall": "https://github.com/twelvehouse/dalamud-near-camera-visible/releases/download/v0.1.0/NearCameraVisible.zip",
+  "LastUpdate": 1793684600
+}
