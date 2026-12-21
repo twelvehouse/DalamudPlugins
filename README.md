@@ -18,7 +18,6 @@ https://raw.githubusercontent.com/twelvehouse/DalamudPlugins/main/pluginmaster.j
 
 > **This plugin is now available on the official Dalamud plugin repository. Distribution via this custom repository has ended. Please install it through the official repository instead.**
 
-Chat in FFXIV from your browser anywhere.
 Host your chat on a web server so you can talk from anywhere.
 
 <p>
@@ -31,7 +30,6 @@ Host your chat on a web server so you can talk from anywhere.
 
 ### ChatInputSoftWrap &nbsp; `v1.2.0.0`
 
-Soft-wraps the chat input box.
 Soft-wraps the chat input box, growing it to fit.
 
 <p>
@@ -44,7 +42,6 @@ Soft-wraps the chat input box, growing it to fit.
 
 > **This plugin is no longer maintained and has been archived. Distribution has ended.**
 
-Foot IK for FFXIV — feet stay on the ground.
 Real-time foot IK for FFXIV characters. Keeps feet planted naturally on terrain (stairs, slopes, uneven ground) during normal gameplay.
 
 ---
@@ -52,7 +49,7 @@ Real-time foot IK for FFXIV characters. Keeps feet planted naturally on terrain 
 ### <img src="https://raw.githubusercontent.com/twelvehouse/LeashPlugin/main/images/icon.png" width="32" alt=""> &nbsp; LeashPlugin &nbsp; `v0.1.0.1`
 
 leash(ed by) anyone, anywhere
-leash(ed by) anyone, anywhere
+
 Needs Penumbra and a posable chain mod.
 
 <p>
@@ -63,7 +60,6 @@ Needs Penumbra and a posable chain mod.
 
 ### MixArmoireIntoDresser &nbsp; `v0.1.0.0`
 
-Armoire items in the glamour dresser.
 Lists your armoire items in the glamour dresser while editing glamour plates, so you can build plates without switching to the armoire.
 
 <p>
@@ -74,7 +70,6 @@ Lists your armoire items in the glamour dresser while editing glamour plates, so
 
 ### Near Camera Visible &nbsp; `v0.1.0.0`
 
-Stop your character and mount from vanishing when the camera is close while mounted.
 While mounted, the game hides your character and mount when the camera gets too close. This plugin turns that off so they stay visible up close, which is handy for close-up screenshots. First-person view is left as is.
 
 ---

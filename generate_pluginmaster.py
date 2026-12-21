@@ -98,11 +98,8 @@ def write_readme(master, readme_extras):
         lines = [heading, ""]
         if notice:
             lines += [f"> **{notice}**", ""]
-        if punchline:
-            lines.append(punchline)
-        if description and description != punchline:
-            lines.append(description)
-        lines.append("")
+        text = description or punchline
+        lines += [p for line in text.split("\n") if line.strip() for p in (line, "")]
 
         # Preview images (if available)
         if image_urls:
